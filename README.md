@@ -35,6 +35,11 @@ Tudo o que precisa de ação no dia: follow-ups atrasados e de hoje (com script 
 - **Análise comercial**: funil do mês, tabela **por canal de aquisição** (abordagens, leads, reuniões, vendas, conversão, MRR, investimento, CPL e CAC por canal), motivos de perda, desempenho por pessoa e os últimos 6 meses.
 
 ### Financeiro
+- **Nova venda** em 3 partes, numa tela só:
+  1. **Cliente:** novo, com o cadastro completo (contato, WhatsApp, e-mail, CPF/CNPJ, país, cidade, segmento, Instagram), já criado também em Clientes · operação com código do portal, abas conforme os serviços e checklist de kick-off. Ou um cliente que já existe.
+  2. **Serviços:** pode marcar vários, cada um com o valor digitado (o preço de tabela é só uma sugestão), mensal ou valor fechado, entrada/sinal, parcelas, dia de vencimento e setup. Moeda R$, US$ ou €.
+  3. **Cobrança:** Asaas ou manual (em reais); link e instruções de pagamento (exterior).
+  - Cada serviço vira um contrato com o mesmo `saleId`, para receita por produto, MRR e cobranças continuarem certos. Editar um contrato existente continua no formulário de contrato.
 - **Venda / contrato** com:
   - **Recorrente** (mensalidade, dia de vencimento, fidelidade) e **setup parcelado** opcional;
   - **Projeto / valor fechado** (ex.: Consultoria 360) **parcelado em N vezes**;

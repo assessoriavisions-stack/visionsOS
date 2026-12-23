@@ -27,7 +27,7 @@ const ASAAS_PAID = ['RECEIVED', 'CONFIRMED', 'RECEIVED_IN_CASH', 'DUNNING_RECEIV
 const ASAAS_PROBLEM = ['REFUNDED', 'REFUND_REQUESTED', 'REFUND_IN_PROGRESS', 'CHARGEBACK_REQUESTED', 'CHARGEBACK_DISPUTE', 'AWAITING_CHARGEBACK_REVERSAL'];
 const ASAAS_LABEL = { PENDING: 'Aguardando pagamento', RECEIVED: 'Recebida', CONFIRMED: 'Confirmada', OVERDUE: 'Vencida', REFUNDED: 'Estornada', RECEIVED_IN_CASH: 'Recebida em dinheiro', REFUND_REQUESTED: 'Estorno solicitado', REFUND_IN_PROGRESS: 'Estorno em processamento', CHARGEBACK_REQUESTED: 'Chargeback', CHARGEBACK_DISPUTE: 'Disputa de chargeback', AWAITING_CHARGEBACK_REVERSAL: 'Aguardando reversão', DUNNING_REQUESTED: 'Em negativação', DUNNING_RECEIVED: 'Recuperada', AWAITING_RISK_ANALYSIS: 'Em análise' };
 const CURRENCIES = { BRL: 'R$', USD: 'US$', EUR: '€', GBP: '£' };
-const fxRate = (c, S) => (!c.currency || c.currency === 'BRL') ? 1 : (Number(c.fxRate) || Number(((S || settingsOf(store.data)).fx || {})[c.currency]) || 1);
+const fxRate = (c, S) => (!c.currency || c.currency === 'BRL') ? 1 : (Number(c.fxRate) > 0 ? Number(c.fxRate) : Number(((S || settingsOf(store.data)).fx || {})[c.currency]) > 0 ? Number(((S || settingsOf(store.data)).fx || {})[c.currency]) : 1);
 const moneyCur = (v, cur) => (!cur || cur === 'BRL') ? money2(v) : (CURRENCIES[cur] || cur) + ' ' + num(v, 2);
 function asaasIndex(db) {
   const m = {};

@@ -85,6 +85,8 @@ function Select({ label, hint, v, on, opts, cls, sm, ph }) {
 function Textarea({ label, hint, v, on, ph, rows, cls }) {
   return html`<${Field} label=${label} hint=${hint} cls=${cls}><textarea class="inp" rows=${rows || 3} value=${v ?? ''} placeholder=${ph} onChange=${e => on(e.target.value)}/></${Field}>`;
 }
+/* rolar a página com o mouse em cima de um campo numérico não pode mudar o valor (ex.: cotação virando -20) */
+document.addEventListener('wheel', e => { const el = document.activeElement; if (el && el.type === 'number' && e.target === el) el.blur(); }, { passive: true });
 function Seg({ v, on, opts }) {
   return html`<div class="seg">${opts.map(o => html`<button key=${o.v} class=${v === o.v ? 'on' : ''} onClick=${() => on(o.v)}>${o.icon && html`<${Icon} n=${o.icon} s=${14}/>`}${o.l}${o.n != null && html`<span class="cnt">${o.n}</span>`}</button>`)}</div>`;
 }

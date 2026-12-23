@@ -173,11 +173,7 @@ function ClientOpsForm({ c, list, save, cs, onClose, onCreated }) {
     if (!f.tabs || !f.tabs.length) return toast('Escolha pelo menos uma aba.');
     if (list.some(x => x.code === f.code && x.id !== f.id)) return toast('Esse código já existe, gere outro.');
     if (f.id) { await save(list.map(x => (x.id === f.id ? { ...x, ...f, updatedAt: stamp() } : x))); toast('Cliente salvo.'); onClose(); return; }
-    const id = uid(); const novo = { ...f, id, createdAt: stamp(), updatedAt: stamp() };
-    if (!(await save([novo].concat(list)))) return;
-    const items = ['Briefing / Kick-off realizado', 'Acesso às redes sociais concedido', 'Identidade visual recebida', 'Fotos/materiais recebidos', 'Estratégia de conteúdo definida', 'Calendário editorial aprovado', 'Contrato assinado e arquivado', 'Cliente cadastrado na plataforma']
-      .map(t => ({ id: uid(), text: t, category: 'outros', deadline: '', notes: '', visivel: true, done: false }));
-    await docSave(V6C(id, 'ck'), [{ id: uid(), month: 'Kick-off', items }]);
+    const id = await createOpsClient(f, list, save); if (!id) return;
     toast('Cliente criado com o checklist de kick-off.'); onClose(); onCreated && onCreated(id);
   };
   const arch = async () => { if (!confirm('Arquivar ' + f.name + '?')) return; await save(list.map(x => (x.id === f.id ? { ...x, archived: true, archivedAt: stamp() } : x))); toast('Arquivado.'); onClose(); };
@@ -196,6 +192,17 @@ function ClientOpsForm({ c, list, save, cs, onClose, onCreated }) {
         <${Chips} multi=${true} v=${f.tabs} on=${v => F('tabs')(WS_TABS.map(x => x.v).filter(x => v.includes(x)))} opts=${WS_TABS.map(x => ({ v: x.v, l: x.l }))}/>
       </${Field}>
     </div></${Modal}>`;
+}
+
+/* cria o cliente na operação (vos6_clients) com o checklist de kick-off; devolve o id ou null */
+async function createOpsClient(f, list, save) {
+  const id = f.id || uid(); const novo = { ...f, id, createdAt: stamp(), updatedAt: stamp() };
+  if (!(await save([novo].concat(list)))) return null;
+  const items = ['Briefing / Kick-off realizado', 'Acesso às redes sociais concedido', 'Identidade visual recebida', 'Fotos/materiais recebidos', 'Estratégia de conteúdo definida', 'Calendário editorial aprovado', 'Contrato assinado e arquivado', 'Cliente cadastrado na plataforma']
+    .map(x => ({ id: uid(), text: x, category: 'outros', deadline: '', notes: '', visivel: true, done: false }));
+  await docLoad(V6C(id, 'ck'), true); // chave nova: lê antes (vazia) para poder gravar
+  await docSave(V6C(id, 'ck'), [{ id: uid(), month: 'Kick-off', items }]);
+  return id;
 }
 
 /* ---------- espaço do cliente ---------- */
